@@ -1,0 +1,665 @@
+:root {
+    /* Brand gradient */
+    --cf7a-gradient-start: #C7D2FE;
+    --cf7a-gradient-mid:   #E9D5FF;
+    --cf7a-gradient-end:   #BAE6FD;
+
+    /* Primary accent */
+    --cf7a-accent: #3BC6A4;
+
+    /* Text */
+    --cf7a-text-primary: #1F2937;
+    --cf7a-text-secondary: #64748B;
+
+    /* Glass */
+    --cf7a-glass-bg: rgba(255, 255, 255, 0.65);
+    --cf7a-glass-border: rgba(255, 255, 255, 0.35);
+    --cf7a-glass-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* =======================
+   Layout
+======================= */
+
+.cf7a-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1200px;
+    margin-top: 0;
+}
+
+.cf7a-header {
+    padding: 20px 24px;
+
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.45);
+
+    box-shadow:
+        0 14px 34px rgba(15,23,42,0.10),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.cf7a-header h1,
+.cf7a-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0F172A;
+}
+
+.cf7a-subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #64748B;
+    max-width: 640px;
+}
+
+@media (max-width: 782px) {
+    .cf7a-header {
+        padding: 16px 18px;
+    }
+
+    .cf7a-header h1 {
+        font-size: 24px;
+    }
+}
+
+/* =========================
+ * FILTER TOOLBAR
+ * ========================= */
+
+.cf7a-toolbar {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--cf7a-glass-border);
+    border-radius: 16px;
+    box-shadow: var(--cf7a-glass-shadow);
+    padding: 20px 24px;
+}
+
+/* =========================
+ * PRIMARY FILTERS ROW
+ * ========================= */
+
+.cf7a-filters {
+    display: block;
+}
+
+.cf7a-filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+}
+
+/* Filter group */
+
+.cf7a-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 160px;
+}
+
+.cf7a-filter-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cf7a-filter-control {
+    display: flex;
+}
+
+.cf7a-filter-control select,
+.cf7a-pro-advanced-item select,
+.cf7a-filter-control input[type="date"],
+.cf7a-pro-advanced-item input[type="date"],
+.cf7a-filter-control input[type="text"],
+.cf7a-pro-advanced-item input[type="text"] {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(203,213,225,0.8);
+    background: rgba(255,255,255,0.85);
+    font-size: 14px;
+    color: #111827;
+}
+
+.cf7a-filter-control select:focus,
+.cf7a-filter-control input:focus,
+.cf7a-pro-advanced-item select:focus,
+.cf7a-pro-advanced-item input:focus {
+    border-color: #3BC6A4;
+    outline: none;
+
+    box-shadow:
+        0 0 0 1px rgba(59, 198, 164, 0.9),
+        0 0 0 4px rgba(59, 198, 164, 0.18);
+}
+
+/* Apply button */
+
+.cf7a-filter-apply {
+    margin-left: auto;
+}
+
+.cf7a-filter-apply .button {
+    height: 40px;
+    padding: 0 22px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.cf7a-filter-apply .button.button-primary {
+    background: linear-gradient(
+        135deg,
+        #3BC6A4 0%,
+        #2FB79A 100%
+    );
+    border: none;
+    color: #ffffff;
+
+    height: 40px;
+    padding: 0 22px;
+
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+
+    box-shadow:
+        0 8px 20px rgba(59, 198, 164, 0.35),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+
+    transition: 
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+}
+
+.cf7a-filter-apply .button.button-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 12px 28px rgba(59, 198, 164, 0.45),
+        inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+.cf7a-filter-apply .button.button-primary:active {
+    transform: translateY(0);
+    box-shadow:
+        0 6px 14px rgba(59, 198, 164, 0.3),
+        inset 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.cf7a-filter-apply .button.button-primary:focus {
+    outline: none;
+    box-shadow:
+        0 0 0 4px rgba(59, 198, 164, 0.35),
+        0 8px 20px rgba(59, 198, 164, 0.35);
+}
+
+.cf7a-filter-apply .button.button-primary:disabled {
+    background: linear-gradient(
+        135deg,
+        #A7E5D4,
+        #9EDFCF
+    );
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+/* =========================
+ * TABS
+ * ========================= */
+ .cf7a-tabs {
+    border-bottom: none;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 6px !important;
+
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+}
+
+.cf7a-tabs .nav-tab {
+    background: transparent;
+    border: none;
+    margin: 0;
+
+    padding: 8px 16px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748B;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.cf7a-tabs .nav-tab-active {
+    background: rgba(255,255,255,0.85);
+    color: #134E4A;
+
+    box-shadow:
+        0 6px 18px rgba(15,23,42,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.cf7a-tabs .nav-tab:not(.nav-tab-active):hover {
+    background: rgba(59,198,164,0.10);
+    color: #0F766E;
+}
+
+.cf7a-tabs .nav-tab:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59,198,164,0.35);
+}
+
+/* =========================
+ * ADVANCED FILTERS (PRO)
+ * ========================= */
+.cf7a-advanced-filters {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed #e5e7eb;
+}
+
+.cf7a-advanced-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+}
+
+/* Advanced fields grid */
+
+.cf7a-advanced-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.cf7a-advanced-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cf7a-advanced-field label {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.cf7a-advanced-field input {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+/* Hint text */
+
+.cf7a-advanced-hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #6b7280;
+    max-width: 520px;
+}
+
+/* =========================
+ * RESPONSIVE
+ * ========================= */
+
+@media (max-width: 782px) {
+
+    .cf7a-filters-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cf7a-filter-apply {
+        margin-left: 0;
+    }
+
+}
+
+/* =======================
+   Cards (shared)
+======================= */
+.cf7a-card {
+    background: var(--cf7a-glass-bg);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--cf7a-glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--cf7a-glass-shadow);
+}
+
+
+/* =======================
+   KPI Cards
+======================= */
+
+.cf7a-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.cf7a-kpi-title {
+    font-size: 13px;
+    color: var(--cf7a-text-secondary);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+}
+
+.cf7a-kpi-desc {
+    font-size: 12px;
+    color: #8c8f94;
+    margin-bottom: 8px;
+}
+
+.cf7a-kpi-value {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cf7a-text-primary);
+}
+
+/* =======================
+   Chart
+======================= */
+.cf7a-chart-wrapper {
+    height: 320px;
+}
+
+.cf7a-chart-card {
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.75),
+        rgba(255,255,255,0.55)
+    );
+}
+
+.cf7a-chart-card h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.cf7a-chart-card canvas {
+    max-height: 320px;
+}
+
+/* =======================
+   KPI Trend Indicators
+======================= */
+
+.cf7a-kpi-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(59, 198, 164, 0.12);
+    color: #0F766E;
+    font-weight: 600;
+}
+
+.cf7a-trend-up {
+    color: #1e8e3e; /* WP green */
+}
+
+.cf7a-trend-down {
+    color: #b32d2e; /* WP red */
+}
+
+.cf7a-trend-neutral {
+    color: #8c8f94;
+}
+
+/* =======================
+   Empty States
+======================= */
+
+.cf7a-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.cf7a-empty h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.cf7a-empty p {
+    margin: 0;
+    color: #50575e;
+}
+
+.cf7a-empty-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #8c8f94;
+}
+
+.cf7a-empty-chart {
+    padding: 60px 20px;
+    text-align: center;
+    color: #8c8f94;
+    font-size: 14px;
+}
+
+/* =======================
+   Top Forms (FREE)
+======================= */
+
+.cf7a-top-forms-card h3 {
+    margin-bottom: 12px;
+}
+
+.cf7a-top-forms-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cf7a-top-forms-list li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cf7a-top-forms-list li:last-child {
+    border-bottom: none;
+}
+
+.cf7a-top-rank {
+    width: 24px;
+    font-weight: 600;
+    color: #646970;
+}
+
+.cf7a-top-form-name {
+    flex: 1;
+}
+
+.cf7a-top-form-total {
+    font-weight: 600;
+}
+
+.cf7a-top-forms-hint {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #646970;
+}
+
+/* =======================
+   Pro Features Section
+======================= */
+
+.cf7a-pro-section {
+    margin-top: 40px;
+}
+
+.cf7a-pro-title {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+/* Grid */
+.cf7a-pro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* Card */
+.cf7a-pro-card {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,0.75),
+            rgba(255,255,255,0.55)
+        );
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow:
+        0 12px 30px rgba(15,23,42,0.10),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    text-align: left;
+    opacity: 0.85;
+}
+
+.cf7a-pro-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 20px 48px rgba(15,23,42,0.14),
+        0 0 0 1px rgba(59,198,164,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.cf7a-pro-card h4 {
+    margin: 10px 0 6px;
+}
+
+.cf7a-pro-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #50575e;
+}
+
+/* Icon */
+.cf7a-pro-icon {
+    line-height: 1;
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    font-size: 20px;
+
+    background: rgba(59,198,164,0.12);
+    color: #0F766E;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.6);
+
+    margin-bottom: 12px;
+}
+
+/* Badge */
+.cf7a-pro-badge {
+    display: inline-block;
+    margin-top: 14px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    color: #0F766E;
+    background: rgba(59,198,164,0.15);
+
+    padding: 4px 10px;
+    border-radius: 999px;
+
+    border: 1px solid rgba(59,198,164,0.35);
+}
+
+
+/* =======================
+   Pro Secondary Section
+======================= */
+
+.cf7a-pro-subtitle {
+    margin: 30px 0 16px;
+    font-size: 14px;
+    color: #50575e;
+}
+
+/* Secondary grid spacing */
+.cf7a-pro-grid-secondary {
+    opacity: 0.85;
+}
+
+/* Secondary cards */
+.cf7a-pro-card-secondary {
+    background: #fafafa;
+}
+
+/* Secondary badge */
+.cf7a-pro-badge-secondary {
+    display: inline-block;
+    margin-top: 12px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    color: #334155; /* slate-700 */
+    background: rgba(255, 255, 255, 0.6);
+
+    padding: 4px 10px;
+    border-radius: 999px;
+
+    border: 1px solid rgba(203, 213, 225, 0.6);
+    backdrop-filter: blur(6px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
